@@ -3,938 +3,463 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARENA360 — The Smart Arena Platform</title>
+<title>ARENA360 — Smart Platforms for Smarter Venues</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #0A0F1E;
-    --navy2: #0D1629;
-    --panel: #0f1c35;
-    --cyan: #00C8FF;
-    --blue: #1A6FBF;
-    --teal: #0098C3;
-    --orange: #F5830A;
-    --purple: #7B4FFF;
-    --green: #00FF9D;
-    --text: #C8D8E8;
-    --muted: #6B8FA8;
-    --border: #1E3A5F;
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --navy:#080d1a;--navy2:#0c1426;--panel:#0f1c35;
+  --cyan:#00C8FF;--blue:#1A6FBF;--teal:#0098C3;
+  --orange:#F5830A;--purple:#7B4FFF;--green:#00E896;
+  --text:#C8D8E8;--muted:#6B8FA8;--border:#1a3556;
+}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(8,13,26,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.55rem;letter-spacing:2px;color:#fff;text-decoration:none}
+.nav-logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{background:var(--cyan)!important;color:var(--navy)!important;padding:.42rem 1.3rem!important;font-weight:700!important;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.nav-cta:hover{background:#fff!important}
 
-  html { scroll-behavior: smooth; }
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 5vw 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,200,255,.034) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.034) 1px,transparent 1px);background-size:64px 64px;animation:gridDrift 25s linear infinite}
+@keyframes gridDrift{to{background-position:64px 64px}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb-a{width:700px;height:700px;background:rgba(0,200,255,.06);top:-200px;right:-150px;animation:breathe 9s ease-in-out infinite}
+.orb-b{width:450px;height:450px;background:rgba(245,131,10,.055);bottom:-100px;left:100px;animation:breathe 12s ease-in-out infinite reverse}
+.orb-c{width:300px;height:300px;background:rgba(123,79,255,.07);top:40%;left:-80px;animation:breathe 14s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,200,255,.09);border:1px solid rgba(0,200,255,.28);color:var(--cyan);padding:.3rem 1rem .3rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);margin-bottom:1.6rem;animation:up .7s ease both}
+.badge-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3rem,5.5vw,5.2rem);line-height:1.0;color:#fff;margin-bottom:1.4rem;animation:up .7s .08s ease both}
+.hero-h1 em{font-style:normal;color:var(--cyan)}
+.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:2.4rem;animation:up .7s .16s ease both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:up .7s .24s ease both}
+.btn-fill{background:var(--cyan);color:var(--navy);padding:.85rem 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .22s;display:inline-block}
+.btn-fill:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,200,255,.25)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);padding:.85rem 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.95rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .22s;display:inline-block}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.hero-stats-stack{display:flex;flex-direction:column;gap:1rem;animation:up .7s .32s ease both}
+.hstat{background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--cyan);padding:1.4rem 1.8rem;display:flex;align-items:center;gap:1.5rem}
+.hstat:nth-child(2){border-left-color:var(--orange);margin-left:2rem}
+.hstat:nth-child(3){border-left-color:var(--purple);margin-left:4rem}
+.hstat-val{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.4rem;color:#fff;line-height:1;white-space:nowrap}
+.hstat-label{font-size:.82rem;color:var(--muted);line-height:1.4}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 
-  body {
-    background: var(--navy);
-    color: var(--text);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 400;
-    overflow-x: hidden;
-  }
+/* METRICS BAR */
+.metrics-bar{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
+.metric{padding:2.2rem 2rem;text-align:center;border-right:1px solid var(--border);transition:background .2s}
+.metric:last-child{border-right:none}
+.metric:hover{background:var(--panel)}
+.metric-val{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;color:var(--cyan);line-height:1;margin-bottom:.3rem}
+.metric-label{font-size:.75rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
 
-  /* ── NOISE TEXTURE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.4;
-  }
+/* SHARED */
+.section{padding:7rem 5vw}
+.section-inner{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:.7rem}
+.sh2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.08;margin-bottom:1rem}
+.slead{color:var(--muted);font-size:1rem;line-height:1.75;max-width:560px}
 
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 4rem;
-    height: 70px;
-    background: rgba(10,15,30,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
+/* PROBLEM */
+.problem-section{background:var(--navy2)}
+.problem-top{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem;flex-wrap:wrap}
+.prob-quote{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:600;color:rgba(255,255,255,.5);line-height:1.5;border-left:3px solid var(--orange);padding-left:1.5rem}
+.prob-quote strong{color:#fff}
+.problem-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.prob-card{background:var(--navy2);padding:2.2rem 2rem;position:relative;overflow:hidden;transition:background .25s}
+.prob-card:hover{background:#0f1c35}
+.prob-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--orange)}
+.prob-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:4rem;color:rgba(245,131,10,.1);position:absolute;bottom:.5rem;right:1rem;line-height:1}
+.prob-icon{font-size:1.8rem;margin-bottom:1rem}
+.prob-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+.prob-body{font-size:.86rem;color:var(--muted);line-height:1.65}
 
-  .nav-logo {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.6rem;
-    letter-spacing: 2px;
-    color: #fff;
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--cyan); }
+/* HOW IT WORKS */
+.how-section{background:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:4rem}
+.steps::before{content:'';position:absolute;top:1.5rem;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--cyan),var(--border),transparent);z-index:0}
+.step{padding:0 1.5rem;text-align:center;position:relative;z-index:1}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--navy2);border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;color:var(--cyan);margin:0 auto 1.4rem}
+.step:nth-child(2) .step-num{border-color:var(--blue);color:var(--blue)}
+.step:nth-child(3) .step-num{border-color:var(--teal);color:var(--teal)}
+.step:nth-child(4) .step-num{border-color:var(--orange);color:var(--orange)}
+.step-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:.6rem}
+.step-points{list-style:none;margin-top:.8rem}
+.step-points li{font-size:.82rem;color:var(--muted);padding:.25rem 0;display:flex;align-items:center;gap:.5rem;justify-content:center}
+.step-points li::before{content:'›';color:var(--cyan);font-weight:700}
 
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--cyan); }
+/* FEATURES */
+.features-section{background:var(--navy2)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.feat-card{background:var(--navy);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.feat-card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.feat-icon{font-size:2rem;margin-bottom:1.1rem}
+.feat-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;color:#fff;margin-bottom:.6rem}
+.feat-body{font-size:.86rem;color:var(--muted);line-height:1.65}
+.feat-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tag{background:rgba(0,200,255,.07);border:1px solid rgba(0,200,255,.18);color:var(--cyan);font-size:.7rem;font-weight:600;padding:.2rem .6rem;letter-spacing:.8px;text-transform:uppercase}
 
-  .nav-cta {
-    background: var(--cyan);
-    color: var(--navy) !important;
-    padding: 0.5rem 1.4rem;
-    font-weight: 700 !important;
-    letter-spacing: 1px !important;
-    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
-  }
-  .nav-cta:hover { background: #fff; color: var(--navy) !important; }
+/* CONNECTIVITY */
+.connect-band{background:linear-gradient(135deg,#040810 0%,#0c1a30 50%,#040810 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 5vw;position:relative;overflow:hidden}
+.connect-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 75% 50%,rgba(0,200,255,.06) 0%,transparent 70%)}
+.connect-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.connect-pills{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
+.pill{display:flex;align-items:center;gap:1rem;background:rgba(0,200,255,.05);border:1px solid rgba(0,200,255,.15);padding:.9rem 1.3rem;transition:background .2s}
+.pill:hover{background:rgba(0,200,255,.1)}
+.pill-check{color:var(--cyan);font-size:1rem;flex-shrink:0}
+.pill-text{font-size:.9rem;color:var(--text)}
+.connect-quote{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.9rem;color:#fff;line-height:1.3;margin-top:1.2rem}
+.connect-quote span{color:var(--cyan)}
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 100px 4rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
+/* WHO */
+.who-section{background:var(--navy)}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.who-card{background:var(--navy2);border:1px solid var(--border);overflow:hidden;transition:transform .25s}
+.who-card:hover{transform:translateY(-5px)}
+.who-header{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border)}
+.who-card:nth-child(1) .who-header{border-top:3px solid var(--blue)}
+.who-card:nth-child(2) .who-header{border-top:3px solid var(--teal)}
+.who-card:nth-child(3) .who-header{border-top:3px solid var(--orange)}
+.who-icon{font-size:2rem;margin-bottom:.8rem}
+.who-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;margin-bottom:.3rem}
+.who-sub{font-size:.78rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.who-body{padding:1.5rem 2rem}
+.who-points{list-style:none}
+.who-points li{font-size:.88rem;color:var(--text);padding:.5rem 0;border-bottom:1px solid rgba(26,53,86,.5);display:flex;gap:.7rem;align-items:flex-start}
+.who-points li:last-child{border-bottom:none}
+.who-points li::before{content:'→';color:var(--cyan);flex-shrink:0;font-weight:700;margin-top:1px}
 
-  /* Animated grid background */
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: gridMove 20s linear infinite;
-  }
-  @keyframes gridMove {
-    0% { background-position: 0 0; }
-    100% { background-position: 60px 60px; }
-  }
+/* BIZ */
+.biz-section{background:var(--navy2)}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.biz-card{background:var(--navy);border:1px solid var(--border);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:transform .25s}
+.biz-card:hover{transform:translateY(-5px)}
+.biz-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.biz-card:nth-child(1)::before{background:var(--cyan)}
+.biz-card:nth-child(2)::before{background:var(--purple)}
+.biz-card:nth-child(3)::before{background:var(--green)}
+.biz-icon{font-size:2.2rem;margin-bottom:1.2rem}
+.biz-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;margin-bottom:.5rem}
+.biz-price{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;line-height:1;margin-bottom:1rem}
+.biz-card:nth-child(1) .biz-price{color:var(--cyan)}
+.biz-card:nth-child(2) .biz-price{color:var(--purple)}
+.biz-card:nth-child(3) .biz-price{color:var(--green)}
+.biz-body{font-size:.86rem;color:var(--muted);line-height:1.7}
 
-  /* Glowing orbs */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-  }
-  .orb-1 { width: 600px; height: 600px; background: rgba(0,200,255,0.07); top: -100px; right: -100px; animation: pulse 8s ease-in-out infinite; }
-  .orb-2 { width: 400px; height: 400px; background: rgba(245,131,10,0.06); bottom: -50px; left: 200px; animation: pulse 10s ease-in-out infinite reverse; }
-  .orb-3 { width: 300px; height: 300px; background: rgba(123,79,255,0.08); top: 30%; left: -50px; animation: pulse 12s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.2); opacity: 1; } }
+/* IMPACT */
+.impact-section{background:var(--navy);padding:5rem 5vw;text-align:center}
+.impact-inner{max-width:1200px;margin:0 auto}
+.impact-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-top:3.5rem}
+.impact-item{background:var(--navy2);padding:2rem 1.5rem;text-align:center;transition:background .2s}
+.impact-item:hover{background:var(--panel)}
+.impact-arrow{font-size:1.5rem;margin-bottom:.5rem}
+.impact-text{font-size:.88rem;color:var(--text);line-height:1.5}
+.impact-text strong{color:#fff;display:block;font-size:.92rem;margin-bottom:.2rem}
+.up{color:var(--green)}.down{color:var(--cyan)}
 
-  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+/* CTA */
+.cta-section{background:linear-gradient(135deg,#0a1830 0%,#061020 100%);border-top:1px solid var(--border);padding:7rem 5vw;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 50% 100%,rgba(0,200,255,.07) 0%,transparent 70%)}
+.cta-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.cta-h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.2rem,4vw,3.5rem);color:#fff;line-height:1.1;margin-bottom:.5rem}
+.cta-h2 span{color:var(--cyan)}
+.cta-sub{color:var(--muted);font-size:1rem;line-height:1.7;margin:1.2rem auto 2.5rem;max-width:500px}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: rgba(0,200,255,0.1);
-    border: 1px solid rgba(0,200,255,0.3);
-    color: var(--cyan);
-    padding: 0.35rem 1rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
-    margin-bottom: 1.8rem;
-    animation: fadeUp 0.6s ease both;
-  }
-  .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--cyan);
-    border-radius: 50%;
-    animation: blink 1.5s ease infinite;
-  }
-  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+/* TAGLINE */
+.tagline-bar{display:grid;grid-template-columns:repeat(3,1fr)}
+.tl{padding:1.4rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:3px;text-transform:uppercase;color:#fff}
+.tl-1{background:var(--blue)}.tl-2{background:var(--teal)}.tl-3{background:var(--orange)}
 
-  .hero-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: clamp(4rem, 9vw, 7.5rem);
-    line-height: 0.9;
-    letter-spacing: -1px;
-    color: #fff;
-    margin-bottom: 1.2rem;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-  .hero-title .highlight { color: var(--cyan); }
-  .hero-title .orange { color: var(--orange); }
+/* FOOTER */
+footer{background:#050810;border-top:1px solid var(--border);padding:3rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:2px;color:#fff}
+.footer-logo span{color:var(--cyan)}
+.footer-tagline{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:.2rem}
+.footer-copy{font-size:.75rem;color:#2a4060}
 
-  .hero-sub {
-    font-size: 1.1rem;
-    color: var(--muted);
-    line-height: 1.7;
-    max-width: 520px;
-    margin-bottom: 2.5rem;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
-  .hero-actions {
-    display: flex; gap: 1rem; flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-
-  .btn-primary {
-    background: var(--cyan);
-    color: var(--navy);
-    padding: 0.9rem 2.2rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-    transition: all 0.2s;
-    display: inline-block;
-  }
-  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
-
-  .btn-outline {
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 0.9rem 2.2rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-    transition: all 0.2s;
-    display: inline-block;
-  }
-  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-  .hero-stats {
-    position: absolute;
-    right: 4rem; bottom: 4rem;
-    display: flex; flex-direction: column; gap: 1.5rem;
-    z-index: 1;
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-  .stat-item { text-align: right; }
-  .stat-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 2.5rem;
-    color: var(--cyan);
-    line-height: 1;
-  }
-  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── SECTION BASE ── */
-  section { padding: 6rem 4rem; position: relative; }
-  .section-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--cyan);
-    margin-bottom: 0.8rem;
-  }
-  .section-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    color: #fff;
-    line-height: 1.05;
-    margin-bottom: 1rem;
-  }
-  .section-sub {
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 520px;
-  }
-
-  /* ── PROBLEM STRIP ── */
-  .problem-strip {
-    background: var(--navy2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 4rem;
-  }
-  .problem-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    margin-top: 3rem;
-  }
-  .problem-card {
-    background: var(--navy2);
-    padding: 2.2rem 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.3s;
-  }
-  .problem-card:hover { background: #0f1c35; }
-  .problem-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--orange);
-  }
-  .problem-number {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 3.5rem;
-    color: rgba(245,131,10,0.12);
-    line-height: 1;
-    position: absolute;
-    top: 1rem; right: 1.5rem;
-  }
-  .problem-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 1.15rem;
-    color: #fff;
-    margin-bottom: 0.6rem;
-    letter-spacing: 0.5px;
-  }
-  .problem-body { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-
-  /* ── SOLUTION SECTION ── */
-  .solution-section { background: var(--navy); }
-  .solution-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 2rem; }
-
-  .solution-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .sol-card {
-    background: var(--navy2);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.3s, border-color 0.3s;
-  }
-  .sol-card:hover { transform: translateY(-6px); }
-
-  .sol-card-header {
-    padding: 1.5rem 1.8rem 1.2rem;
-    position: relative;
-  }
-  .sol-card-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 1.8rem; right: 1.8rem;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .sol-card.fan { border-top: 3px solid var(--blue); }
-  .sol-card.fan:hover { border-color: var(--blue); }
-  .sol-card.venue { border-top: 3px solid var(--teal); }
-  .sol-card.venue:hover { border-color: var(--teal); }
-  .sol-card.intel { border-top: 3px solid var(--orange); }
-  .sol-card.intel:hover { border-color: var(--orange); }
-
-  .sol-icon {
-    width: 42px; height: 42px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-  }
-  .fan .sol-icon { background: rgba(26,111,191,0.15); }
-  .venue .sol-icon { background: rgba(0,152,195,0.15); }
-  .intel .sol-icon { background: rgba(245,131,10,0.15); }
-
-  .sol-card-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 1.3rem;
-    color: #fff;
-    letter-spacing: 0.5px;
-    margin-bottom: 0.3rem;
-  }
-  .sol-card-tag { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
-
-  .sol-card-body { padding: 1.5rem 1.8rem; }
-
-  .sol-point {
-    display: flex; gap: 0.8rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(30,58,95,0.5);
-  }
-  .sol-point:last-child { border-bottom: none; padding-bottom: 0; }
-
-  .sol-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 0.45rem;
-  }
-  .fan .sol-dot { background: var(--blue); }
-  .venue .sol-dot { background: var(--teal); }
-  .intel .sol-dot { background: var(--orange); }
-
-  .sol-point-title {
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: #fff;
-    margin-bottom: 0.25rem;
-  }
-  .sol-point-body { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
-
-  /* ── ARCHITECTURE ── */
-  .arch-section { background: var(--navy2); border-top: 1px solid var(--border); }
-  .arch-diagram {
-    margin-top: 3rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .arch-layer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .arch-box {
-    width: 100%;
-    max-width: 440px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 1.4rem 1.8rem;
-    position: relative;
-    text-align: center;
-    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
-  }
-  .arch-box.cloud { border-color: var(--cyan); }
-  .arch-box.edge  { border-color: var(--blue); }
-  .arch-box.fan-layer  { border-color: var(--orange); }
-
-  .arch-box-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 1rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-  }
-  .cloud .arch-box-label { color: var(--cyan); }
-  .edge .arch-box-label  { color: var(--blue); }
-  .fan-layer .arch-box-label  { color: var(--orange); }
-
-  .arch-box-items { font-size: 0.8rem; color: var(--muted); }
-  .arch-box-items span { display: inline-block; margin: 0.15rem 0.4rem; }
-  .arch-box-items span::before { content: '• '; }
-
-  .arch-connector {
-    width: 2px;
-    height: 40px;
-    background: linear-gradient(var(--border), var(--border));
-    position: relative;
-  }
-  .arch-connector::after {
-    content: '↕ SYNC';
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 1px;
-    white-space: nowrap;
-  }
-
-  /* ── REVENUE ── */
-  .revenue-section { background: var(--navy); }
-  .revenue-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3.5rem;
-  }
-
-  .rev-card {
-    background: var(--navy2);
-    border: 1px solid var(--border);
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.3s;
-  }
-  .rev-card:hover { transform: translateY(-4px); }
-
-  .rev-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-  }
-  .rev-card:nth-child(1)::after { background: var(--cyan); }
-  .rev-card:nth-child(2)::after { background: var(--purple); }
-  .rev-card:nth-child(3)::after { background: var(--green); }
-
-  .rev-icon { font-size: 2rem; margin-bottom: 1rem; }
-  .rev-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 1.15rem;
-    color: #fff;
-    margin-bottom: 0.5rem;
-    letter-spacing: 0.5px;
-  }
-  .rev-price {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.6rem;
-    color: var(--cyan);
-    margin-bottom: 0.6rem;
-  }
-  .rev-body { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-
-  /* ── STATS BAR ── */
-  .stats-bar {
-    background: var(--navy2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 3rem 4rem;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: linear-gradient(var(--navy2), var(--navy2)) padding-box,
-                var(--border) border-box;
-  }
-  .stats-bar-item {
-    text-align: center;
-    padding: 1.5rem;
-    border-right: 1px solid var(--border);
-  }
-  .stats-bar-item:last-child { border-right: none; }
-  .stats-bar-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 2.8rem;
-    color: var(--cyan);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-  .stats-bar-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
-
-  /* ── TAGLINE FOOTER ── */
-  .tagline-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .tagline-cell {
-    padding: 1.5rem;
-    text-align: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.2rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
-  .tagline-cell:nth-child(1) { background: var(--blue); color: #fff; }
-  .tagline-cell:nth-child(2) { background: var(--teal); color: #fff; }
-  .tagline-cell:nth-child(3) { background: var(--orange); color: #fff; }
-
-  /* ── FOOTER ── */
-  footer {
-    background: #06090f;
-    border-top: 1px solid var(--border);
-    padding: 3rem 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  .footer-logo {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 1.4rem;
-    letter-spacing: 2px;
-    color: #fff;
-  }
-  .footer-logo span { color: var(--cyan); }
-  .footer-copy { font-size: 0.8rem; color: var(--muted); }
-
-  /* ── SCROLL REVEAL ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    nav { padding: 0 1.5rem; }
-    .nav-links { display: none; }
-    section { padding: 4rem 1.5rem; }
-    .hero { padding: 100px 1.5rem 8rem; }
-    .hero-stats { position: static; flex-direction: row; margin-top: 2.5rem; }
-    .stat-item { text-align: left; }
-    .problem-grid,
-    .solution-grid,
-    .revenue-grid { grid-template-columns: 1fr; }
-    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; }
-    .stats-bar-item:nth-child(2) { border-right: none; }
-    .solution-header { flex-direction: column; }
-    .footer { flex-direction: column; text-align: center; }
-    .problem-strip { padding: 3rem 1.5rem; }
-  }
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-stats-stack{flex-direction:row;flex-wrap:wrap}
+  .hstat{flex:1 1 140px;margin-left:0!important}
+  .metrics-bar{grid-template-columns:repeat(2,1fr)}
+  .metric:nth-child(2){border-right:none}
+  .problem-top{grid-template-columns:1fr;gap:2rem}
+  .problem-cards,.steps,.features-grid,.who-grid,.biz-grid{grid-template-columns:1fr}
+  .connect-inner{grid-template-columns:1fr;gap:2.5rem}
+  .steps::before{display:none}
+  .section{padding:4rem 5vw}
+  .impact-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">ARENA<span>360</span></a>
+<nav id="top">
+  <a href="#top" class="nav-logo">ARENA<span>360</span></a>
   <ul class="nav-links">
-    <li><a href="#solution">Solution</a></li>
-    <li><a href="#architecture">Architecture</a></li>
-    <li><a href="#revenue">Revenue</a></li>
-    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#who">Who It's For</a></li>
+    <li><a href="#biz">Pricing</a></li>
+    <li><a href="#cta" class="nav-cta">Request a Demo</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="hero-content">
-    <div class="hero-badge">Pitch Deck 2025</div>
-    <h1 class="hero-title">
-      ARENA<span class="highlight">360</span>
-    </h1>
-    <p class="hero-sub">
-      The operating system for smart arenas. Streamline crowd flow, unlock fan intelligence, and maximise revenue — all powered by an on-site Edge Server that works even when the network doesn't.
-    </p>
-    <div class="hero-actions">
-      <a href="#solution" class="btn-primary">Explore Solution</a>
-      <a href="#revenue" class="btn-outline">Business Model</a>
+  <div class="hero-grid"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><div class="badge-dot"></div>Smart Arena Platform · 2025</div>
+      <h1 class="hero-h1">Transform Live Venues Into <em>Intelligent</em> Experiences</h1>
+      <p class="hero-sub">ARENA360 is a smart, connectivity-resilient platform that enhances fan engagement, optimizes venue operations, and unlocks new revenue for stadiums and live event arenas.</p>
+      <div class="hero-btns">
+        <a href="#cta" class="btn-fill">Request a Demo</a>
+        <a href="#how" class="btn-ghost">See How It Works</a>
+      </div>
     </div>
-  </div>
-
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-val">+20%</div>
-      <div class="stat-label">F&B Uplift</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-val">0→∞</div>
-      <div class="stat-label">Fan Data</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-val">Real-time</div>
-      <div class="stat-label">Crowd Safety</div>
+    <div class="hero-stats-stack">
+      <div class="hstat"><div class="hstat-val">+20%</div><div class="hstat-label">F&amp;B Revenue Uplift per event</div></div>
+      <div class="hstat"><div class="hstat-val">50K+</div><div class="hstat-label">Concurrent fans — zero network dependency</div></div>
+      <div class="hstat"><div class="hstat-val">Real-time</div><div class="hstat-label">Crowd safety &amp; operational intelligence</div></div>
     </div>
   </div>
 </section>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stats-bar-item reveal">
-    <div class="stats-bar-val">50K+</div>
-    <div class="stats-bar-label">Concurrent Fans Supported</div>
-  </div>
-  <div class="stats-bar-item reveal reveal-delay-1">
-    <div class="stats-bar-val">3</div>
-    <div class="stats-bar-label">Platform Layers</div>
-  </div>
-  <div class="stats-bar-item reveal reveal-delay-2">
-    <div class="stats-bar-val">$500K</div>
-    <div class="stats-bar-label">Max Annual License</div>
-  </div>
-  <div class="stats-bar-item reveal reveal-delay-3">
-    <div class="stats-bar-val">0ms</div>
-    <div class="stats-bar-label">Downtime — Edge-First</div>
-  </div>
+<!-- METRICS -->
+<div class="metrics-bar">
+  <div class="metric reveal"><div class="metric-val">0ms</div><div class="metric-label">Downtime — Edge-First</div></div>
+  <div class="metric reveal d1"><div class="metric-val">3</div><div class="metric-label">Platform Layers</div></div>
+  <div class="metric reveal d2"><div class="metric-val">$500K</div><div class="metric-label">Max Annual License</div></div>
+  <div class="metric reveal d3"><div class="metric-val">0→∞</div><div class="metric-label">First-Party Fan Data</div></div>
 </div>
 
 <!-- PROBLEM -->
-<section class="problem-strip" id="problem">
-  <div class="section-label">The Challenge</div>
-  <h2 class="section-title">Stadiums are running on<br>clipboard-era infrastructure.</h2>
-
-  <div class="problem-grid">
-    <div class="problem-card reveal">
-      <div class="problem-number">01</div>
-      <div class="problem-title">Crowd Congestion & Safety Risks</div>
-      <div class="problem-body">Fans miss moments stuck in queues. Reactive safety management creates dangerous bottlenecks at entry, exits, and concession areas.</div>
+<section class="section problem-section" id="problem">
+  <div class="section-inner">
+    <div class="problem-top reveal">
+      <div>
+        <div class="eyebrow">The Challenge</div>
+        <h2 class="sh2">Live Events Are Incredible —<br>The Experience Around Them Isn't</h2>
+        <p class="slead">Even the world's best stadiums and concerts struggle with the same operational gaps, costing venues millions every year.</p>
+      </div>
+      <div class="prob-quote">"Traditional apps fail in crowds due to <strong>network limitations</strong> and poor adoption. The infrastructure hasn't kept up with the size of the moment."</div>
     </div>
-    <div class="problem-card reveal reveal-delay-1">
-      <div class="problem-number">02</div>
-      <div class="problem-title">Overloaded Networks</div>
-      <div class="problem-body">50,000 fans, one cellular tower. Stadium Wi-Fi collapses under event load, leaving fans and operators with zero reliable connectivity.</div>
-    </div>
-    <div class="problem-card reveal reveal-delay-2">
-      <div class="problem-number">03</div>
-      <div class="problem-title">No First-Party Fan Data</div>
-      <div class="problem-body">Venues have no visibility into movement patterns, engagement zones, or individual fan behaviour — leaving millions in optimisation on the table.</div>
+    <div class="problem-cards">
+      <div class="prob-card reveal"><div class="prob-icon">🚧</div><div class="prob-title">Long Queues &amp; Congestion</div><div class="prob-body">Fans miss key moments stuck in bottlenecks. Poor crowd routing creates safety risks and kills the experience before it even begins.</div><div class="prob-num">01</div></div>
+      <div class="prob-card reveal d1"><div class="prob-icon">📶</div><div class="prob-title">Networks Overload at Scale</div><div class="prob-body">50,000 fans, one cellular tower. Stadium Wi-Fi collapses under event load — leaving fans and operators with zero reliable connectivity.</div><div class="prob-num">02</div></div>
+      <div class="prob-card reveal d2"><div class="prob-icon">📉</div><div class="prob-title">Zero Fan Intelligence</div><div class="prob-body">Venues have no visibility into movement patterns, engagement zones, or fan behaviour — leaving enormous optimisation opportunities untapped.</div><div class="prob-num">03</div></div>
+      <div class="prob-card reveal"><div class="prob-icon">🎯</div><div class="prob-title">Passive Fan Engagement</div><div class="prob-body">Fans sit with nothing interactive to do. Missed moments for sponsors, zero data captured, no mechanism for real-time connection.</div><div class="prob-num">04</div></div>
+      <div class="prob-card reveal d1"><div class="prob-icon">💸</div><div class="prob-title">Missed Revenue Every Event</div><div class="prob-body">Long F&amp;B queues drive fans back empty-handed. Merchandise is never surfaced at the right moment. Sponsorships lack measurable ROI.</div><div class="prob-num">05</div></div>
+      <div class="prob-card reveal d2"><div class="prob-icon">👁️</div><div class="prob-title">No Real-Time Visibility</div><div class="prob-body">Organisers operate blind. No live dashboard for crowd density, queue lengths, or staff positioning — decisions are reactive, not proactive.</div><div class="prob-num">06</div></div>
     </div>
   </div>
 </section>
 
-<!-- SOLUTION -->
-<section class="solution-section" id="solution">
-  <div class="solution-header">
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="eyebrow">How It Works</div>
+      <h2 class="sh2" style="max-width:600px;margin:0 auto .5rem">Designed for stadiums. Built for reality.</h2>
+      <p class="slead" style="margin:0 auto;text-align:center">Four steps from scan to insight — the entire loop happens inside the venue, resilient to any network condition.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Fans Connect Instantly</div>
+        <ul class="step-points">
+          <li>Scan a QR code anywhere in-venue</li><li>Open the ARENA360 web app</li><li>No downloads or sign-up friction</li><li>Works offline from the first load</li>
+        </ul>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-num">02</div>
+        <div class="step-title">Experience the Event Smarter</div>
+        <ul class="step-points">
+          <li>Navigate easily inside the venue</li><li>Live polls, cheers &amp; moments</li><li>Receive personalised recommendations</li><li>Beat queues with smart routing</li>
+        </ul>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-num">03</div>
+        <div class="step-title">Venues Operate in Real Time</div>
+        <ul class="step-points">
+          <li>Monitor crowd flow live</li><li>Optimise queues &amp; staffing</li><li>Push timely alerts and offers</li><li>Edge server runs inside the arena</li>
+        </ul>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-num">04</div>
+        <div class="step-title">Insights Sync to the Cloud</div>
+        <ul class="step-points">
+          <li>Post-event analytics dashboard</li><li>Revenue &amp; engagement reports</li><li>Sponsor performance data</li><li>Continuous AI optimisation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-section" id="features">
+  <div class="section-inner">
+    <div class="eyebrow">Key Features</div>
+    <h2 class="sh2">Everything a modern venue needs.<br>Nothing it doesn't.</h2>
+    <div class="features-grid">
+      <div class="feat-card reveal"><div class="feat-icon">📣</div><div class="feat-title">Fan Engagement</div><div class="feat-body">Live polls, voting, trivia, and cheers synced to the event in real time. Give fans an interactive layer that complements every moment on the pitch or stage.</div><div class="feat-tags"><span class="tag">Live Polls</span><span class="tag">Trivia</span><span class="tag">Cheers</span></div></div>
+      <div class="feat-card reveal d1"><div class="feat-icon">🗺️</div><div class="feat-title">Smart Navigation</div><div class="feat-body">Indoor wayfinding with congestion-aware routing. Guides fans to food, restrooms, and exits through the least crowded path — in real time.</div><div class="feat-tags"><span class="tag">Wayfinding</span><span class="tag">Congestion-Aware</span></div></div>
+      <div class="feat-card reveal d2"><div class="feat-icon">🎁</div><div class="feat-title">Personalised Journeys</div><div class="feat-body">Context-aware food and merchandise offers. Recommendations adapt based on seat location, time of event, and past behaviour.</div><div class="feat-tags"><span class="tag">F&amp;B Offers</span><span class="tag">Merch</span><span class="tag">Personalised</span></div></div>
+      <div class="feat-card reveal"><div class="feat-icon">📊</div><div class="feat-title">Venue Intelligence</div><div class="feat-body">Real-time dashboards showing crowd density, queue insights, and demand forecasting — so operators respond before problems emerge.</div><div class="feat-tags"><span class="tag">Dashboards</span><span class="tag">Forecasting</span><span class="tag">AI</span></div></div>
+      <div class="feat-card reveal d1"><div class="feat-icon">⚡</div><div class="feat-title">Offline-First Architecture</div><div class="feat-body">Works even with poor or no internet. Local edge processing and graceful feature degradation mean the platform never goes down during an event.</div><div class="feat-tags"><span class="tag">Edge Computing</span><span class="tag">Offline</span></div></div>
+      <div class="feat-card reveal d2"><div class="feat-icon">💡</div><div class="feat-title">Sponsor Monetisation</div><div class="feat-body">Turn sponsorship from static banners into interactive, measurable moments. Data-backed ROI reporting means sponsors pay more and stay longer.</div><div class="feat-tags"><span class="tag">Sponsor ROI</span><span class="tag">Interactive</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECTIVITY -->
+<section class="connect-band">
+  <div class="connect-inner">
     <div>
-      <div class="section-label">Our Solution</div>
-      <h2 class="section-title">Three layers.<br>One intelligent platform.</h2>
+      <div class="eyebrow">Built for Crowded Venues</div>
+      <h2 class="sh2">Connectivity-Resilient<br>by Design</h2>
+      <div class="connect-quote">Because perfect connectivity<br><span>doesn't exist in real crowds.</span></div>
     </div>
-    <p class="section-sub">ARENA360 is not a fan engagement app. It's the full-stack operating system venues have never had.</p>
-  </div>
-
-  <div class="solution-grid">
-
-    <!-- Fan Card -->
-    <div class="sol-card fan reveal">
-      <div class="sol-card-header">
-        <div class="sol-icon">📱</div>
-        <div class="sol-card-title">For the Fan</div>
-        <div class="sol-card-tag">Fan-Facing Application</div>
-      </div>
-      <div class="sol-card-body">
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">No Download Needed</div>
-            <div class="sol-point-body">Fans scan a QR code and the web app loads instantly — offline-first, so it works even when the stadium network is overloaded.</div>
-          </div>
-        </div>
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Smart Routing & Navigation</div>
-            <div class="sol-point-body">Guides fans to shortest queues, nearest concessions, and best entry points in real time.</div>
-          </div>
-        </div>
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Exclusive In-Event Offers</div>
-            <div class="sol-point-body">Personalised deals surface at the right moment — turning every interaction into a revenue opportunity.</div>
-          </div>
-        </div>
-      </div>
+    <div class="connect-pills">
+      <div class="pill reveal"><span class="pill-check">✓</span><span class="pill-text">Offline-first fan experience — works from first QR scan</span></div>
+      <div class="pill reveal d1"><span class="pill-check">✓</span><span class="pill-text">On-premise edge servers physically inside the arena</span></div>
+      <div class="pill reveal d2"><span class="pill-check">✓</span><span class="pill-text">Venue Wi-Fi and private 5G / LTE network support</span></div>
+      <div class="pill reveal d3"><span class="pill-check">✓</span><span class="pill-text">Ultra-light data usage — no public cellular dependency</span></div>
+      <div class="pill reveal d4"><span class="pill-check">✓</span><span class="pill-text">Graceful feature degradation — nothing breaks at scale</span></div>
     </div>
-
-    <!-- Venue Card -->
-    <div class="sol-card venue reveal reveal-delay-1">
-      <div class="sol-card-header">
-        <div class="sol-icon">🏟️</div>
-        <div class="sol-card-title">For the Venue</div>
-        <div class="sol-card-tag">Venue Operations Platform</div>
-      </div>
-      <div class="sol-card-body">
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Real-Time Command Center</div>
-            <div class="sol-point-body">An on-site Edge Server powers a live ops dashboard with full visibility into crowd flow, queue demand, and engagement zones.</div>
-          </div>
-        </div>
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Works Even When Wi-Fi Crashes</div>
-            <div class="sol-point-body">Keeps running even if stadium Wi-Fi fails or cellular networks hit a 50,000-person bottleneck.</div>
-          </div>
-        </div>
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Proactive Crowd Safety</div>
-            <div class="sol-point-body">Predicts congestion before it becomes dangerous and reroutes fans proactively — reducing risk and improving flow.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Intelligence Card -->
-    <div class="sol-card intel reveal reveal-delay-2">
-      <div class="sol-card-header">
-        <div class="sol-icon">⚡</div>
-        <div class="sol-card-title">Intelligence Layer</div>
-        <div class="sol-card-tag">Edge + Cloud Backend</div>
-      </div>
-      <div class="sol-card-body">
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Real-Time Crowd & Demand Analytics</div>
-            <div class="sol-point-body">Live heatmaps and demand signals let operators respond instantly — staffing concessions, opening gates, managing flow dynamically.</div>
-          </div>
-        </div>
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">AI Analytics at the Fan Level</div>
-            <div class="sol-point-body">Every fan interaction builds first-party intelligence venues have never had before — movement, preferences, engagement patterns.</div>
-          </div>
-        </div>
-        <div class="sol-point">
-          <div class="sol-dot"></div>
-          <div>
-            <div class="sol-point-title">Cloud-Synced Post-Event Insights</div>
-            <div class="sol-point-body">After the event, all data syncs to the cloud for historical analysis, sponsor reporting, and continuous optimisation.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<!-- ARCHITECTURE -->
-<section class="arch-section" id="architecture">
-  <div class="section-label">Technical Architecture</div>
-  <h2 class="section-title">Built for the edge.<br>Backed by the cloud.</h2>
-  <p class="section-sub" style="margin-top:0.5rem">Edge-first design means zero dependency on public networks. The system works at full capacity inside the venue, then syncs to the cloud when connectivity allows.</p>
-
-  <div class="arch-diagram reveal">
-    <div class="arch-layer">
-      <div class="arch-box cloud">
-        <div class="arch-box-label">☁ Cloud Backend</div>
-        <div class="arch-box-items">
-          <span>Analytics & Reports</span>
-          <span>Long-term Storage</span>
-          <span>Post-event Insights</span>
-          <span>AI Model Training</span>
-        </div>
+<!-- WHO -->
+<section class="section who-section" id="who">
+  <div class="section-inner">
+    <div class="eyebrow">Who It's For</div>
+    <h2 class="sh2">One platform. Three beneficiaries.</h2>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <div class="who-header"><div class="who-icon">🏟️</div><div class="who-title">Stadium &amp; Arena Owners</div><div class="who-sub">Primary Customer</div></div>
+        <div class="who-body"><ul class="who-points">
+          <li>Increase per-fan revenue by 10–20%</li><li>Improve safety and crowd operations</li><li>Gain first-party fan data for the first time</li><li>Differentiate to attract top events and artists</li><li>Reduce operational risk with predictive tools</li>
+        </ul></div>
       </div>
-      <div class="arch-connector"></div>
-    </div>
-    <div class="arch-layer">
-      <div class="arch-box edge">
-        <div class="arch-box-label">🖥 On-Prem Edge Server</div>
-        <div class="arch-box-items">
-          <span>Live Engagement Engine</span>
-          <span>Crowd & Queue Analytics</span>
-          <span>Event Logic & Rules</span>
-          <span>Local Data Cache</span>
-        </div>
+      <div class="who-card reveal d1">
+        <div class="who-header"><div class="who-icon">🎟️</div><div class="who-title">Event Organisers &amp; Teams</div><div class="who-sub">Secondary Customer</div></div>
+        <div class="who-body"><ul class="who-points">
+          <li>Higher fan engagement and satisfaction</li><li>Better sponsor ROI — interactive, measurable</li><li>Data-backed decisions for every event</li><li>Live crowd monitoring for safety teams</li><li>Reduced friction = more revenue per head</li>
+        </ul></div>
       </div>
-      <div class="arch-connector"></div>
-    </div>
-    <div class="arch-layer">
-      <div class="arch-box fan-layer">
-        <div class="arch-box-label">📱 Fan Smartphones</div>
-        <div class="arch-box-items">
-          <span>ARENA360 Web App</span>
-          <span>Offline-First</span>
-          <span>Cached Maps</span>
-          <span>QR Code Access</span>
-        </div>
+      <div class="who-card reveal d2">
+        <div class="who-header"><div class="who-icon">📢</div><div class="who-title">Sponsors &amp; Brands</div><div class="who-sub">Revenue Partner</div></div>
+        <div class="who-body"><ul class="who-points">
+          <li>Interactive brand moments at peak attention</li><li>Measurable engagement metrics in real time</li><li>Targeted reach inside the venue</li><li>Context-aware activations per fan segment</li><li>Proven ROI to justify larger investment</li>
+        </ul></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REVENUE -->
-<section class="revenue-section" id="revenue">
-  <div class="section-label">Business Model</div>
-  <h2 class="section-title">Three revenue streams.<br>One scalable platform.</h2>
-
-  <div class="revenue-grid">
-    <div class="rev-card reveal">
-      <div class="rev-icon">📋</div>
-      <div class="rev-title">Annual Platform License</div>
-      <div class="rev-price">$50K–$500K</div>
-      <div class="rev-body">Per venue per year. Covers platform access, edge software, analytics dashboard, support and updates. Scales with venue size and event frequency.</div>
-    </div>
-    <div class="rev-card reveal reveal-delay-1">
-      <div class="rev-icon">🎟</div>
-      <div class="rev-title">Per-Event Usage Fee</div>
-      <div class="rev-price">$0.10–$0.30</div>
-      <div class="rev-body">Per active fan per event. Paid by event organisers. A 50,000-person event at $0.20/fan = $10,000 per event. Scales automatically.</div>
-    </div>
-    <div class="rev-card reveal reveal-delay-2">
-      <div class="rev-icon">📈</div>
-      <div class="rev-title">Revenue Share</div>
-      <div class="rev-price">% of Uplifts</div>
-      <div class="rev-body">A cut of F&B conversions, merchandise sales, and sponsored interactions driven through the platform. High margin, directly aligned with venue success.</div>
+<!-- BIZ MODEL -->
+<section class="section biz-section" id="biz">
+  <div class="section-inner">
+    <div class="eyebrow">Business Model</div>
+    <h2 class="sh2">Flexible, venue-first pricing.<br>Designed to pay for itself.</h2>
+    <p class="slead">Three revenue streams that scale with venue size, event frequency, and platform adoption. ARENA360 delivers measurable ROI from day one.</p>
+    <div class="biz-grid">
+      <div class="biz-card reveal"><div class="biz-icon">📋</div><div class="biz-title">Annual Platform Subscription</div><div class="biz-price">$50K–$500K</div><div class="biz-body">Per venue, per year. Covers platform access, edge software, analytics dashboard, support and updates. Scales with venue size and event capacity.</div></div>
+      <div class="biz-card reveal d1"><div class="biz-icon">🎟️</div><div class="biz-title">Per-Event Licensing</div><div class="biz-price">$0.10–$0.30 / fan</div><div class="biz-body">Paid by event organisers per active fan per event. A 50,000-person event at $0.20/fan generates $10,000 per event. Scales automatically with attendance.</div></div>
+      <div class="biz-card reveal d2"><div class="biz-icon">📈</div><div class="biz-title">Revenue Share</div><div class="biz-price">% of Uplifts</div><div class="biz-body">A percentage of F&amp;B conversions, merchandise sales, and sponsored interactions driven through the platform. High margin, directly aligned with venue success.</div></div>
     </div>
   </div>
 </section>
 
-<!-- TAGLINE BAR -->
+<!-- IMPACT -->
+<section class="impact-section">
+  <div class="impact-inner">
+    <div class="eyebrow" style="text-align:center">Impact</div>
+    <h2 class="sh2" style="text-align:center">ARENA360 turns venues from passive locations<br>into intelligent ecosystems.</h2>
+    <div class="impact-grid">
+      <div class="impact-item reveal"><div class="impact-arrow up">↑</div><div class="impact-text"><strong>Fan Satisfaction</strong>Less friction, more moments</div></div>
+      <div class="impact-item reveal d1"><div class="impact-arrow up">↑</div><div class="impact-text"><strong>F&amp;B &amp; Merch Sales</strong>Faster queues, smarter offers</div></div>
+      <div class="impact-item reveal d2"><div class="impact-arrow down">↓</div><div class="impact-text"><strong>Congestion &amp; Wait Times</strong>Predictive routing in real time</div></div>
+      <div class="impact-item reveal d3"><div class="impact-arrow up">↑</div><div class="impact-text"><strong>Sponsor Value</strong>Measurable ROI, not just eyeballs</div></div>
+      <div class="impact-item reveal d4"><div class="impact-arrow up">↑</div><div class="impact-text"><strong>Venue Competitiveness</strong>Win top artists, leagues &amp; events</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <div class="eyebrow" style="text-align:center">Upgrade the Arena Experience</div>
+    <h2 class="cta-h2">ARENA360 doesn't replace your event —<br>it <span>elevates everything</span> around it.</h2>
+    <p class="cta-sub">Built for venue owners, event organisers, and sports franchises who want to turn every event into an optimised, data-driven experience.</p>
+    <div class="cta-btns">
+      <a href="mailto:hello@arena360.io" class="btn-fill">Request a Demo</a>
+      <a href="mailto:hello@arena360.io" class="btn-ghost">Talk to Our Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE -->
 <div class="tagline-bar">
-  <div class="tagline-cell">Streamline.</div>
-  <div class="tagline-cell">Connect.</div>
-  <div class="tagline-cell">Engage.</div>
+  <div class="tl tl-1">Streamline.</div>
+  <div class="tl tl-2">Connect.</div>
+  <div class="tl tl-3">Engage.</div>
 </div>
-
-<!-- CONTACT -->
-<section id="contact" style="background: var(--navy2); border-top: 1px solid var(--border); text-align: center;">
-  <div class="section-label" style="text-align:center">Get in Touch</div>
-  <h2 class="section-title" style="text-align:center; margin-bottom: 1rem;">Ready to make your arena smarter?</h2>
-  <p style="color: var(--muted); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7;">
-    ARENA360 is built for venue owners, event organisers, and sports franchises who want to turn every event into an optimised, data-driven experience.
-  </p>
-  <a href="mailto:hello@arena360.io" class="btn-primary">Contact Us</a>
-</section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">ARENA<span>360</span></div>
-  <div class="footer-copy">© 2025 ARENA360. The Smart Arena Platform.</div>
-  <div class="footer-copy" style="color: var(--cyan);">Streamline. Connect. Engage.</div>
+  <div>
+    <div class="footer-logo">ARENA<span>360</span></div>
+    <div class="footer-tagline">Smart Platforms for Smarter Venues</div>
+  </div>
+  <div class="footer-copy">© 2025 ARENA360. All rights reserved.</div>
 </footer>
 
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-  // Smooth nav highlight
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
-    });
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-100)cur=s.id});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--cyan)':''});
+});
+
+window.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*18;
+  const y=(e.clientY/window.innerHeight-.5)*18;
+  document.querySelectorAll('.orb').forEach((o,i)=>{
+    const f=(i+1)*.35;
+    o.style.transform=`translate(${x*f}px,${y*f}px)`;
   });
-
-  // Counter animation for stats bar
-  const counters = document.querySelectorAll('.stats-bar-val');
-  const countObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.animation = 'fadeUp 0.5s ease both';
-      }
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(c => countObserver.observe(c));
+});
 </script>
 </body>
 </html>
